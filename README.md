@@ -1,70 +1,60 @@
-# Expense Tracker Web App (Assignment 2)
+# Smart Expense Tracker
 
-## 1. Problem Summary
-Entering expenses into budgeting apps is usually super annoying because you have to fill out long forms with multiple fields. To make it way quicker, I built a smart single text input that parses the amount and category dynamically from what you type (like "$15 for lunch today"). This makes adding transactions extremely fast.
+An expense tracker that uses smart text parsing to add transactions quickly.
 
-For this second assignment, I also added full user registration and login, password hashing for security, a search bar to filter transactions, and an admin view with activity logs so you can audit what users are doing.
+### What problem does this solve?
+Tracking money usually means filling out long forms with dates, amounts, categories, and titles. This app tries to fix that by letting you just type what happened, like "spent 15 on lunch" or "earned 50 from selling books". It figures out the amount, title, and whether it's an income or expense automatically. It also gives you a dashboard to search through everything.
 
-## 2. Technical Stack
-I built this project using a decoupled stack:
-* **Frontend**: Built with React.js using Tailwind CSS for clean styling. I structured it as a single-page application (SPA) so it dynamically rewrites pages rather than reloading them from a server.
-* **Backend**: Node.js with Express.js that acts as the API server.
-* **Database**: I used SQLite to save all user, expense, and activity log data locally inside a single database file.
+### Technical Stack
+- **Frontend:** React
+- **Styling:** Tailwind CSS
+- **Backend:** Node.js / Express
+- **Database:** SQLite
+- **Authentication:** JWT + bcrypt
 
-## 3. Features
-* **Smart Natural Language Input**: You can type normal sentences like "$12 for coffee" and it parses out the amount, figures out the category, and cleans up the description for you.
-* **User Authentication**: Secure register and login views. It hashes passwords using bcrypt and keeps you logged in with JWT auth tokens.
-* **Activity Auditing**: The backend automatically tracks logins, logouts, and all transaction updates or deletions to log user history.
-* **Admin Dashboard**: If you log in as an admin, you can see a list of all registered accounts (with the option to delete them) and look at the live activity log feed.
-* **Live Search**: You can filter transactions in real time as you type.
-* **Weekly Spend Chart**: The dashboard shows a simple visual bar chart representing the last 7 days of actual transactions.
-* **Theme Toggle**: Easy dark and light mode toggle.
+### Features
+- **Smart Text Parsing:** Type a sentence and the app will extract the transaction details.
+- **User Authentication:** Sign up and log in securely.
+- **Live Real-Time Search:** Search your transactions instantly as you type.
+- **Role-Based Admin Dashboard:** Admins have a special panel for user and activity management.
 
-## 4. How to Run
+### Folder Structure
+```text
+project-root/
+|-- server/
+|   |-- database.sqlite    # The SQLite database file
+|   |-- server.js          # The Express API backend
+|   |-- .env               # Environment variables (you need to create this)
+|   |-- package.json       # Backend dependencies
+|-- src/
+|   |-- components/        # React components (Dashboard, AdminPanel, Auth, etc.)
+|   |-- App.jsx            # Main React application
+|   |-- index.css          # Tailwind CSS styles
+|   |-- main.jsx           # React entry point
+|-- index.html             # Main HTML file
+|-- package.json           # Frontend dependencies
+|-- tailwind.config.js     # Tailwind configuration
+|-- vite.config.js         # Vite configuration
+```
 
-1. **Start the Backend**:
-   Navigate to the `server/` directory and run:
+### How to Run
+
+1. Open your terminal and navigate to the `server` folder, then run:
    ```bash
    npm install
+   ```
+2. **Important:** Create a file named `.env` inside the `server` folder and paste this exact line into it:
+   ```env
+   JWT_SECRET=assignment2_super_secret
+   ```
+   *(This is required because the file is ignored by Git for security).*
+3. Start the backend server by running:
+   ```bash
    node server.js
    ```
-   The backend will run on `http://localhost:5000` and automatically create the SQLite database file if it is not there.
-
-2. **Start the Frontend**:
-   Go to the root directory and run:
+4. Open a **new** terminal window, navigate to the root project folder (not the server folder), and run:
    ```bash
    npm install
    npm run dev
    ```
-   Open the browser at the local URL (usually `http://localhost:5173`).
-
-3. **Admin Account Setup**:
-   On startup, the backend automatically seeds a default admin account. You can log in using:
-   - **Username**: `admin`
-   - **Password**: `admin`
-
-## 5. Folder Structure
-```text
-Website Assignment/
-├── package.json               # Frontend dependencies and scripts
-├── vite.config.js             # Vite config
-├── tailwind.config.js         # Tailwind settings
-├── index.html                 # Main HTML entry point
-├── src/
-│   ├── App.jsx                # Main orchestrator component
-│   ├── main.jsx               # React app mount
-│   ├── index.css              # Tailwind imports
-│   └── components/            # Extracted UI components
-│       ├── Auth.jsx           # Handles login and sign up
-│       ├── AdminPanel.jsx     # Handles user deletion and logs
-│       ├── Dashboard.jsx      # Summary totals and spend chart
-│       ├── SmartInput.jsx     # Natural language parsing bar
-│       └── TransactionList.jsx# Lists transactions with inline editing
-└── server/
-    ├── package.json           # Backend dependencies
-    ├── server.js              # Express API server
-    └── database.sqlite        # SQLite local database file
-```
-
-## 6. Challenges Overcome
-When I first started, I used a remote MongoDB Atlas database. But the university wifi blocked the connection because of firewall rules, and I kept getting 'ECONNREFUSED' errors. I realized the marker might have similar problems on their network. So I decided to rewrite the backend to use SQLite. It saves everything locally to a single database file, which completely bypassed all network restrictions and made it super simple to run anywhere.
+5. Click the local link provided by Vite (usually `http://localhost:5173`) to open the app.
