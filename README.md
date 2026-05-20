@@ -17,7 +17,7 @@ Tracking money usually means filling out long forms with dates, amounts, categor
 - **User Authentication:** Sign up and log in securely.
 - **Live Real-Time Search:** Search your transactions instantly as you type.
 - **Role-Based Admin Dashboard:**
-  - **Dedicated Admin View:** Admin users are automatically routed to a secure dashboard and isolated from normal personal finance views.
+  - **Dedicated Admin View:** Admin users (Login: `admin` / Password: `admin`) are automatically routed to a secure dashboard and isolated from normal personal finance views.
   - **User Search & Management:** Quickly search for registered users by name and delete accounts if necessary.
   - **User Detail Drill-down:** Click on any user to view their specific activity logs and personal transaction history.
 
