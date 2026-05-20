@@ -13,10 +13,13 @@ Tracking money usually means filling out long forms with dates, amounts, categor
 - **Authentication:** JWT + bcrypt
 
 ### Features
-- **Smart Text Parsing:** Type a sentence and the app will extract the transaction details.
+- **Smart Text Parsing:** Type a sentence and the app will extract the transaction details (currency symbols/words are cleanly filtered out).
 - **User Authentication:** Sign up and log in securely.
 - **Live Real-Time Search:** Search your transactions instantly as you type.
-- **Role-Based Admin Dashboard:** Admins have a special panel for user and activity management.
+- **Role-Based Admin Dashboard:**
+  - **Dedicated Admin View:** Admin users are automatically routed to a secure dashboard and isolated from normal personal finance views.
+  - **User Search & Management:** Quickly search for registered users by name and delete accounts if necessary.
+  - **User Detail Drill-down:** Click on any user to view their specific activity logs and personal transaction history.
 
 ### Folder Structure
 ```text
