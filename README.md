@@ -2,17 +2,17 @@
 
 An expense tracker that uses smart text parsing to add transactions quickly.
 
-### What problem does this solve?
+## 1. Problem Summary
 Tracking money usually means filling out long forms with dates, amounts, categories, and titles. This app tries to fix that by letting you just type what happened, like "spent 15 on lunch" or "earned 50 from selling books". It figures out the amount, title, and whether it's an income or expense automatically. It also gives you a dashboard to search through everything.
 
-### Technical Stack
+## 2. Technical Stack
 - **Frontend:** React
 - **Styling:** Tailwind CSS
 - **Backend:** Node.js / Express
 - **Database:** SQLite
 - **Authentication:** JWT + bcrypt
 
-### Features
+## 3. Feature List
 - **Smart Text Parsing:** Type a sentence and the app will extract the transaction details (currency symbols/words are cleanly filtered out).
 - **User Authentication:** Sign up and log in securely.
 - **Live Real-Time Search:** Search your transactions instantly as you type.
@@ -21,7 +21,7 @@ Tracking money usually means filling out long forms with dates, amounts, categor
   - **User Search & Management:** Quickly search for registered users by name and delete accounts if necessary.
   - **User Detail Drill-down:** Click on any user to view their specific activity logs and personal transaction history.
 
-### Folder Structure
+## 4. Folder Structure
 ```text
 project-root/
 |-- server/
